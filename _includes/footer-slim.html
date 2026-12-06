@@ -1,0 +1,12 @@
+<footer class="site-foot">
+  <div class="wrap site-foot__row">
+    <a class="nav__logo" href="{{ '/' | relative_url }}">Doam Lee</a>
+    <ul class="site-foot__links">
+      <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+      <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
+      <li><a href="{{ site.author.linkedin }}">LinkedIn</a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+    </ul>
+    <span class="site-foot__legal">&copy; {{ site.time | date: '%Y' }} Doam Lee</span>
+  </div>
+</footer>

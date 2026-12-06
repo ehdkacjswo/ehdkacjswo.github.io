@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}" data-type="software" data-radius="sharp" data-ground="sand" data-buttons="pill" data-motion{% if page.moments %} data-has-moments{% endif %}>
+<head>
+{% include head.html %}
+{%- if page.moments %}
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="{{ '/assets/moments/moments.js' | relative_url }}"><link rel="modulepreload" href="{{ '/assets/moments/lib.js' | relative_url }}">
+{%- for m in page.moments %}<link rel="modulepreload" href="{{ '/assets/moments/' | append: m | append: '/moment.js' | relative_url }}">{% endfor %}
+{%- endif %}
+{%- if page.head_extra %}{{ page.head_extra }}{% endif %}
+</head>
+<body>
+{% include nav.html %}
+{{ content }}
+<script type="module" src="{{ '/assets/system.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/motion/motion.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/layout/layout.js' | relative_url }}"></script>
+{%- if page.diagrams %}
+<script type="module" src="{{ '/assets/diagrams/mount.js' | relative_url }}"></script>
+{%- endif %}
+<script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+</body>
+</html>

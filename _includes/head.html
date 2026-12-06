@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+{% seo title=false %}
+<title>{% if page.title %}{{ page.title }} · Doam Lee{% else %}Doam Lee: AI agent and cloud platform engineer in Seoul{% endif %}</title>
+<meta property="og:image" content="{{ '/share.jpg' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<meta name="theme-color" content="#f1f0ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161c1a" media="(prefers-color-scheme: dark)">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+{% feed_meta %}
+<!-- the reader's theme before the first paint: a saved choice wins, else the system setting -->
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+{%- if page.lang == 'ko' %}
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+{%- endif %}
+<link rel="stylesheet" href="{{ '/assets/system.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/ui/cards.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/motion/motion.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/backgrounds/backgrounds.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/layout/layout.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/icons/icon.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="{{ '/assets/backgrounds/backgrounds.js' | relative_url }}"></script>

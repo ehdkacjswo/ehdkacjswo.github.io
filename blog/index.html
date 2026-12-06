@@ -1,0 +1,41 @@
+---
+layout: page
+title: Blog
+description: Notes on AI agents, Kubernetes, CI/CD and side projects, in English and Korean.
+---
+<header class="page-head">
+  <h1>Blog</h1>
+  <p>Notes on AI agents, Kubernetes, CI/CD and side projects. Posts are in English or Korean.</p>
+</header>
+{%- assign tags = site.tags | sort -%}
+{%- if tags.size > 0 %}
+<ul class="tag-filter" aria-label="Filter by tag">
+  <li><a href="{{ '/blog/' | relative_url }}" data-tag="" aria-current="true">All</a></li>
+  {%- for t in tags %}<li><a href="?tag={{ t[0] | uri_escape }}" data-tag="{{ t[0] }}">{{ t[0] }}</a></li>{% endfor %}
+</ul>
+{%- endif %}
+{%- if site.posts.size == 0 %}<p class="empty-note">No posts yet.</p>{% endif %}
+{%- assign years = site.posts | group_by_exp: 'p', "p.date | date: '%Y'" -%}
+{%- for y in years %}
+<section class="year-group" aria-labelledby="y{{ y.name }}">
+  <h2 id="y{{ y.name }}">{{ y.name }}</h2>
+  <ul class="post-rows">
+    {%- for post in y.items %}
+    <li data-tags="{{ post.tags | join: ',' }}"><a class="post-rows__link" href="{{ post.url | relative_url }}"{% if post.lang == 'ko' %} lang="ko"{% endif %}><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d' }}</time><span class="post-rows__title">{{ post.title }}</span><span class="post-rows__tags">{{ post.tags | join: ' · ' }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+<script>
+// ?tag=x shows only the posts with that tag; the list reads whole without script.
+(function () {
+  var tag = new URLSearchParams(location.search).get('tag');
+  if (!tag) return;
+  document.querySelectorAll('.tag-filter a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.tag === tag ? 'true' : 'false'); });
+  document.querySelectorAll('.year-group').forEach(function (g) {
+    var shown = 0;
+    g.querySelectorAll('li[data-tags]').forEach(function (li) { var on = li.dataset.tags.split(',').indexOf(tag) > -1; li.hidden = !on; shown += on; });
+    g.hidden = !shown;
+  });
+})();
+</script>

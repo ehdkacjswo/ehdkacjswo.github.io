@@ -1,6 +1,7 @@
 /*
   Home-page data motion on GSAP + ScrollTrigger (assets/gsap/, loaded with defer before this module).
-  - IRID charts (.mrr): bars grow from zero and their numbers tick up, one row after another.
+  - IRID charts (.mrr): bars grow from zero and their numbers tick up, one row after another, once the
+    dark band's line has uncovered the chart.
   - Latency card (.lat): the "After" bar shrinks from the 15 s width to 6 s, then the causes appear.
   The markup already holds the final state, so no JS, reduced motion, <html data-motion="off"> and
   headless screenshots (unless data-motion="live") all show the finished charts.
@@ -28,15 +29,25 @@ function tick(el, from, to, vars) {
   return gsap.to(o, { v: to, ...vars, onUpdate: () => setNum(el, text, o.v), onComplete: () => { el.textContent = text; } });
 }
 
+// fn runs once el can be seen: at once, or when the line-carries-colour band around it (#research) has
+// finished uncovering it (.is-open). Started on scroll alone, the chart played out under the cover.
+function whenUncovered(el, fn) {
+  const band = el.closest('.mo-lc.is-live');
+  if (!band || band.classList.contains('is-open')) return fn();
+  const mo = new MutationObserver(() => { if (band.classList.contains('is-open')) { mo.disconnect(); fn(); } });
+  mo.observe(band, { attributes: true, attributeFilter: ['class'] });
+}
+
 function mrr(chart) {
-  const tl = gsap.timeline({ scrollTrigger: { trigger: chart, start: 'top 75%', once: true }, defaults: { ease: 'power3.out' } });
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  ScrollTrigger.create({ trigger: chart, start: 'top 75%', once: true, onEnter: () => whenUncovered(chart, () => tl.play()) });
   let t = 0, inRows = false;
   for (const el of chart.children) {
     if (el.classList.contains('mrr__row')) {
       const num = el.querySelector('b');
-      tl.from(el.querySelector('.mrr__bar i'), { scaleX: 0, transformOrigin: '0 50%', duration: 0.9 }, t);
-      tl.add(tick(num, 0, parseFloat(num.textContent), { duration: 0.9, ease: 'power3.out' }), t);
-      t += 0.12;
+      tl.from(el.querySelector('.mrr__bar i'), { scaleX: 0, transformOrigin: '0 50%', duration: 1 }, t);
+      tl.add(tick(num, 0, parseFloat(num.textContent), { duration: 1, ease: 'power3.out' }), t);
+      t += 0.15;
       inRows = true;
     } else {
       if (inRows) t = tl.duration() - 0.3;   // the next chart starts as the one above settles

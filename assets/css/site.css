@@ -74,6 +74,7 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 .d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9aa0a6; }
 .d-tool::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #9fc7b8; border-right-color: transparent; }
 .acts { display: flex; gap: 8px; } .acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #9fc7b8; color: #161c1a; }
+.d-code { margin: 0; padding: 10px 12px; border-radius: 8px; background: #0f1113; border: 1px solid rgb(255 255 255 / .07); color: #c9d3cf; font: 12.5px/1.6 var(--font-mono); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .acts span + span { background: rgb(255 255 255 / .08); color: #e9ecee; }
 @media (max-width: 639px) {
   .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; }
@@ -89,13 +90,20 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 @media (max-width: 1023px) { .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; } }
 
 /* ---------------------------------------------------------------- work: one panel height for the group */
-#work .panel { --p-h: 320px; }
+#work .panel { --p-h: 340px; }
+#work .grid { row-gap: var(--s-8); }
+.panel-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: var(--s-4); }
+.pair-col { display: flex; flex-direction: column; min-width: 0; }
+.pair-col > p { margin: 0 0 var(--s-5); max-width: 52ch; }
+.pair-col > .panel { margin: 0; border-radius: var(--r-lg); }
 #work .dg { position: absolute; inset: 0; }
 #work .panel:has(> .dg) { background-image: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { #work .panel { --p-h: 260px; } #work .card > p { -webkit-line-clamp: unset; } }
 @media (max-width: 639px) {
   #work .panel { --p-h: 280px; height: var(--p-h); flex: none; }
   #work .panel:has(> .dg) { height: auto; }
+  #work .grid { row-gap: var(--s-7); }
+  .panel-pair { grid-template-columns: 1fr; row-gap: var(--s-6); }
   #work .card > p { margin-bottom: 0; }
   .research__facts { margin-top: var(--s-5); padding-top: var(--s-5); }
   #research .section-head { margin-bottom: var(--s-5); }
@@ -118,7 +126,7 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 .research__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-5); margin: var(--s-7) 0 0; }
 .research__facts dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
 .research__facts dd { margin: var(--s-1) 0 0; font-size: var(--t-body); }
-.research__chart { border-radius: var(--r-lg); background: color-mix(in srgb, var(--ink) 6%, transparent); padding: var(--s-7); align-self: stretch; display: grid; align-content: center; }
+.research__chart { border-radius: var(--r-lg); background: color-mix(in srgb, var(--ink) 6%, transparent); padding: var(--s-7); align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
 .mrr { display: grid; gap: var(--s-5); }
 .mrr__title { margin: 0; font-size: var(--t-small); color: var(--muted); }
 .mrr__row { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 4rem; gap: var(--s-4); align-items: center; font-size: var(--t-body); }
@@ -130,11 +138,6 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 .mrr__title--2 { margin-top: var(--s-5); }
 /* desktop: two charts must fit the one-screen section (708px of content at 1440x900) */
 @media (min-width: 1280px) { .mrr { gap: var(--s-4); } .research__chart { padding: var(--s-6) var(--s-7); } }
-/* short desktop screens (1366x768, 1280x800): these sections grow past one screen rather than clip their last rows */
-@media (min-width: 1280px) {
-  #research, #experience { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-  #research > .wrap, #experience > .wrap { flex: 1 0 auto; height: auto; }
-}
 @media (max-width: 639px) { .research__chart { padding: var(--s-5); } .mrr__row { grid-template-columns: 1fr 3.5rem; } .mrr__row .mrr__bar { grid-column: 1 / -1; grid-row: 2; } }
 
 /* ---------------------------------------------------------------- experience */
@@ -229,9 +232,7 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 .site-foot__legal { margin-left: auto; color: var(--muted); font-size: var(--t-small); }
 
 /* ---------------------------------------------------------------- checker fixes */
-/* tablet: each screen's card row runs to that screen's foot, as on desktop, so no hole opens between the groups */
 @media (min-width: 640px) and (max-width: 1023px) {
-  #work > .wrap > .grid:last-child, #work > .wrap > .group > .grid:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
   #experience .grid > .xp, #experience .grid > .certs-frame { grid-column: auto / span 6; }
   #experience .tool-grid { grid-template-columns: repeat(4, 1fr); }
 }
@@ -260,10 +261,6 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 @media (max-width: 639px) {
   #contact .closing__links .grid { row-gap: var(--s-5); }
 }
-/* tablet: the research chart takes the rest of the screen, so the band ends on its content */
-@media (min-width: 640px) and (max-width: 1023px) {
-  #research .research { flex: 1 1 auto; grid-template-rows: auto 1fr; }
-}
 @media (max-width: 639px) { .footer__legal { margin-top: var(--s-4); padding-top: var(--s-4); } }
 
 /* ---------------------------------------------------------------- language switch (home page nav) */
@@ -280,16 +277,15 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 @media (max-width: 639px) {
   main > :is(section, .section):not(.hero), footer.closing { min-height: 0; padding: var(--s-9) 0 var(--s-8); }
   main > :is(section, .section).g2m > .wrap { display: flex; flex-direction: column; row-gap: var(--s-6); }
-  #work > .wrap > .grid:last-child, #work > .wrap > .group > .grid:last-child { flex: none; }
   #writing > .wrap > .grid { flex: none; }
-  .hero--centred .hero__window, #work .card--open > .panel, .research__chart, .certs-frame {
+  .hero--centred .hero__window, #work .card--open > .panel, #work .pair-col > .panel, .research__chart, .certs-frame {
     margin-inline: calc(-1 * var(--gut)); border-radius: 0;
   }
   .hero--centred .hero__window { min-height: 0; flex: 0 0 auto; height: 380px; }
   .hero--centred .hero__window > .ly-piece { left: var(--gut); width: calc(100% - 2 * var(--gut)); }
   .research__chart, .certs-frame { padding: var(--s-6) var(--gut); }
   .post-rows { gap: 0; }
-  #work .panel:has(.ui-pipe) { --p-h: 340px; }
+  #work .panel:has(.ui-pipe), #work .panel:has(.ui-checks) { --p-h: 340px; }
   #experience .rows > li > p { grid-column: 1 / -1; }
   #writing .writing { row-gap: var(--s-6); }
   #writing .section-head { margin-bottom: 0; }
@@ -297,3 +293,11 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 /* evaluation card: a passed check keeps its label plain; a strikethrough read as "failed" or "dropped" */
 .ui-checks .ui-check__label::after { content: none; }
 .ui-checks .ui-check.is-done .ui-check__label { color: inherit; }
+
+/* ---------------------------------------------------------------- tablet and desktop: sections fit their content
+   The kit makes every section exactly one or two screens; with this page's content that left wide empty
+   bands under most sections. As on a phone, each section is now as tall as what it holds. */
+@media (min-width: 640px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { height: auto; min-height: 0; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; }
+}

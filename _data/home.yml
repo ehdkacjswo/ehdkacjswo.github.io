@@ -29,23 +29,22 @@ en:
     m_irid: IRID, KAIST thesis
     m_irid_sub: Finding bug-inducing commits
   hero:
-    h1: Doam Lee builds AI agents on AWS
-    lead: "Cloud DevOps Architect at LG CNS in Seoul. I took a production chatbot agent from 15&nbsp;s to 6&nbsp;s."
+    h1: Doam Lee builds and runs AI agents
+    lead: Cloud DevOps Architect at LG CNS in Seoul. I design AI agents together with the cloud infrastructure they run on.
     blog: Read the blog
     window_aria: The EKS troubleshooting agent finds why pods crash after a release and suggests a fix
   work:
     h2: Selected work.
     sub: Three projects at LG CNS since 2025.
     eks_h: EKS troubleshooting agent
-    eks_p: "A multi-agent system I built alone in two months. An orchestrator on Claude Haiku runs five sub-agents through a state machine, reads the cluster through the EKS and AWS Knowledge MCP servers, and suggests fixes without touching the cluster. Strands Agents on Bedrock AgentCore, all in Terraform."
-    eks_aria: An EKS issue goes to the orchestrator agent, whose sub-agents gather cluster data, search AWS guides and suggest a reviewed fix
-    lat_h: Cut chatbot response time by 60%
-    lat_p: "Batched history writes, an OpenSearch pre-search and merged tool calls took the mean from 15&nbsp;s to 6&nbsp;s."
+    eks_p: "A multi-agent system I built alone in two months. An orchestrator on Claude Haiku runs five sub-agents through a state machine, gathers logs and settings from the cluster through the EKS MCP Server, looks up AWS guides through the AWS Knowledge MCP Server, and suggests fixes without touching the cluster. Strands Agents on Bedrock AgentCore, all in Terraform."
+    eks_aria: An EKS issue goes to the orchestrator agent on Bedrock AgentCore, whose sub-agents collect logs and settings through the EKS MCP Server, search AWS guides and suggest a fix without applying it
+    chat_h: Shopping-mall chatbot agent
+    chat_lat_p: "Response time down 60%. Batched history writes, an OpenSearch pre-search and merged tool calls cut the mean from 15&nbsp;s to 6&nbsp;s."
+    chat_eval_p: "Golden-set pass rate from 14% to 80%. An AgentCore Evaluations suite checks every reply for required facts and response rules; I ran it as a regression test over 43 questions while tuning the prompt."
     lat_aria: "Mean response time of the shopping-mall chatbot agent: 15 seconds before, 6 seconds after"
     mig_h: Moved 13 services from EC2 to EKS
     mig_p: "I built the clusters, the Helm charts and the Prometheus and K6 setup, plus a rootless Docker pipeline that cut image builds from 10 to 5&nbsp;minutes with no failed deploys."
-    eval_h: Golden-set pass rate from 14% to 80%
-    eval_p: An AgentCore Evaluations suite checks each reply for required facts and response rules. I used it as a regression test while tuning the prompt over a 43-question golden set.
   research:
     h2: IRID finds the commit that caused a bug.
     sub: My KAIST master’s thesis, 2025.
@@ -130,23 +129,22 @@ ko:
     m_irid: IRID, KAIST 석사 논문
     m_irid_sub: 버그를 만든 커밋 찾기
   hero:
-    h1: AWS에서 AI 에이전트를 만드는 이도암입니다
-    lead: "LG CNS에서 Cloud DevOps Architect로 일합니다. 운영 중인 챗봇 에이전트의 응답 시간을 15초에서 6초로 줄였습니다."
+    h1: AI 에이전트를 만들고 운영하는 이도암입니다
+    lead: LG CNS의 Cloud DevOps Architect입니다. AI 에이전트와 그 에이전트가 돌아가는 클라우드 인프라를 함께 설계합니다.
     blog: 블로그 보기
     window_aria: EKS 트러블슈팅 에이전트가 배포 후 파드가 계속 재시작되는 원인을 찾고 해결 방법을 제안하는 화면
   work:
     h2: 주요 프로젝트.
     sub: 2025년부터 LG CNS에서 맡은 세 프로젝트.
     eks_h: EKS 트러블슈팅 에이전트
-    eks_p: "두 달 동안 혼자 만든 멀티 에이전트 시스템입니다. Claude Haiku 기반 오케스트레이터가 상태 머신으로 하위 에이전트 다섯 개를 움직이고, EKS·AWS Knowledge MCP 서버로 클러스터와 문서를 읽은 뒤 클러스터는 건드리지 않고 해결 방법만 제안합니다. Bedrock AgentCore 위의 Strands Agents이고, 인프라는 모두 Terraform으로 관리합니다."
-    eks_aria: EKS 문제를 받은 오케스트레이터 에이전트가 하위 에이전트로 클러스터 정보를 모으고, AWS 가이드를 찾고, 검토한 해결 방법을 제안하는 흐름
-    lat_h: 챗봇 응답 시간 60% 단축
-    lat_p: "대화 기록을 모아서 저장하고, LLM 대신 OpenSearch로 먼저 검색하고, 연달아 부르던 도구 호출을 합쳐 평균 응답 시간을 15초에서 6초로 줄였습니다."
+    eks_p: "두 달 동안 혼자 만든 멀티 에이전트 시스템입니다. Claude Haiku 기반 오케스트레이터가 상태 머신으로 하위 에이전트 다섯 개를 움직이고, EKS MCP 서버로 클러스터의 로그와 설정을 모으고 AWS Knowledge MCP 서버로 AWS 가이드를 찾은 뒤, 클러스터는 건드리지 않고 해결 방법만 제안합니다. Bedrock AgentCore 위의 Strands Agents이고, 인프라는 모두 Terraform으로 관리합니다."
+    eks_aria: EKS 문제를 받은 Bedrock AgentCore 위의 오케스트레이터 에이전트가 하위 에이전트로 EKS MCP 서버에서 로그와 설정을 모으고, AWS 가이드를 찾고, 적용하지 않은 해결 방법을 제안하는 흐름
+    chat_h: 쇼핑몰 챗봇 에이전트
+    chat_lat_p: 응답 시간 60% 단축. 대화 기록을 모아서 저장하고, LLM 대신 OpenSearch로 먼저 검색하고, 연달아 부르던 도구 호출을 합쳐 평균 응답 시간을 15초에서 6초로 줄였습니다.
+    chat_eval_p: 골든셋 통과율 14%에서 80%로. AgentCore Evaluations로 모든 답변이 필수 정보와 응답 규칙을 지키는지 검사하고, 43문항 골든셋 회귀 테스트로 쓰며 프롬프트를 개선했습니다.
     lat_aria: "쇼핑몰 챗봇 에이전트의 평균 응답 시간: 개선 전 15초, 개선 후 6초"
     mig_h: 서비스 13개를 EC2에서 EKS로 이전
     mig_p: 클러스터, Helm 차트, Prometheus와 K6 환경을 만들고, rootless Docker 파이프라인으로 이미지 빌드 시간을 10분에서 5분으로 줄였습니다. 새 파이프라인에서 배포 실패는 없었습니다.
-    eval_h: 골든셋 통과율 14%에서 80%로
-    eval_p: AgentCore Evaluations로 모든 답변이 필수 정보와 응답 규칙을 지키는지 검사하는 체계를 만들고, 43문항 골든셋에서 회귀 테스트로 쓰며 프롬프트를 개선했습니다.
   research:
     h2: IRID는 버그를 만든 커밋을 찾습니다.
     sub: KAIST 석사 학위 논문, 2025.

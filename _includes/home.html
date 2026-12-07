@@ -5,7 +5,7 @@
            footer footer-columns, rhythm dark-band (#research), buttons pill, mark wordmark, ground sand,
            effect grain-gradient in the hero window
      moments: line-carries-colour on #research (the dark band arrives), liquid-type on #writing (the blog's headline)
-     plan (1440x900): hero 1 · #work 2 (four project cards) · #research 1 (dark band) · #experience 1 ·
+     plan (1440x900): hero 1 · #work (three project cards; sections fit their content from 640px up) · #research 1 (dark band) · #experience 1 ·
            #writing 1 · footer.closing 1 -->
 {%- assign t = site.data.home[page.lang] | default: site.data.home.en -%}
 <main id="top">
@@ -25,12 +25,17 @@
               <div class="t is-on"><i style="background:#9fc7b8">CR</i><b>checkout-api</b><time>10:42</time><span>CrashLoopBackOff after release 41</span></div>
               <div class="t"><i style="background:#e3c79b">PD</i><b>search-indexer</b><time>09:15</time><span>Pending: no node fits the request</span></div>
               <div class="t"><i style="background:#b9c6d6">OK</i><b>ingress</b><time>08:02</time><span>Resolved · target group re-registered</span></div>
+              <div class="t"><i style="background:#d6b8c4">OM</i><b>batch-report</b><time>07:31</time><span>OOMKilled · limit raised to 1 GiB</span></div>
+              <div class="t"><i style="background:#b9c6d6">OK</i><b>coredns</b><time>06:48</time><span>Resolved · ndots tuned</span></div>
             </div>
             <div class="convo">
-              <div class="d-chat" data-ly-steps="900">
+              <div class="d-chat" data-ly-steps="800" data-ly-hold="300" data-ui-cycles="1">
                 <div class="d-msg d-msg--me">Pods in checkout-api crash since the last deploy. Why?</div>
                 <div class="d-tool" data-step>Reading pod events, CloudWatch logs and Helm release 41</div>
+                <div class="d-tool" data-step>ExternalSecret checkout-db: SecretSyncedError at 10:39</div>
                 <div class="d-msg d-msg--bot" data-step>Release 41 reads DB_HOST from a secret that External Secrets has not synced yet. Re-sync it and restart the deployment?<small>3 sources</small></div>
+                <pre class="d-code" data-step>kubectl annotate externalsecret checkout-db force-sync=$(date +%s)
+kubectl rollout restart deploy/checkout-api -n shop</pre>
                 <div class="acts" data-step><span>Copy fix steps</span><span>Show evidence</span></div>
               </div>
             </div>
@@ -40,46 +45,24 @@
     </div></div>
   </section>
 
-  <section class="section g2 g2m" id="work" aria-labelledby="work-h">
+  <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="work-h">{{ t.work.h2 }} <span class="muted">{{ t.work.sub }}</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6 m-nolift">
-            <h3>{{ t.work.eks_h }}</h3>
-            <p>{{ t.work.eks_p }}</p>
-            <div class="panel">
-              <div class="dg" data-diagram data-dg-still data-dg-phone="loop" role="img" aria-label="{{ t.work.eks_aria }}"><script type="application/json">{"layout":"lanes","alt":"An EKS issue goes to the orchestrator agent, which has sub-agents gather cluster data, search AWS guides, and suggest a reviewed fix.","input":{"kindCompact":"pill","label":"EKS issue","icon":"kubernetes","sub":"Reported trouble"},"core":{"label":"Orchestrator","icon":"claude"},"lanes":[{"kindCompact":"pill","label":"Gather","icon":"logos:aws-eks","done":true,"sub":"EKS MCP Server"},{"kindCompact":"pill","label":"Docs","icon":"aws","done":true,"sub":"AWS Knowledge MCP"},{"kindCompact":"pill","label":"Suggest","icon":"ui:bot","done":true,"sub":"Reviewed, not applied"}]}</script></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6 m-nolift card--lat">
-            <h3>{{ t.work.lat_h }}</h3>
-            <p>{{ t.work.lat_p }}</p>
-            <div class="panel" role="img" aria-label="{{ t.work.lat_aria }}">
-              <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:20px">
-                <div class="ui ui-panel lat" aria-hidden="true">
-                  <div class="lat__head"><span class="ui-title">Mean response time</span><span class="ui-spacer"></span><span class="ui-meta">mock load</span></div>
-                  <div class="lat__row"><span>Before</span><span class="lat__bar"><i style="--w:100%"></i></span><b>15.0&nbsp;s</b></div>
-                  <div class="lat__row is-on"><span>After</span><span class="lat__bar"><i style="--w:40%"></i></span><b>6.0&nbsp;s</b></div>
-                  <ul class="lat__list">
-                    <li><span>Batched chat-history writes</span><b>−2&nbsp;s</b></li>
-                    <li><span>OpenSearch pre-search, no LLM rewrite</span><b>fewer calls</b></li>
-                    <li><span>Merged sequential tool calls</span><b>−1.2 turns</b></li>
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
+      <div class="section-head">
+        <h2 id="work-h">{{ t.work.h2 }} <span class="muted">{{ t.work.sub }}</span></h2>
       </div>
       <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>{{ t.work.eks_h }}</h3>
+          <p>{{ t.work.eks_p }}</p>
+          <div class="panel">
+            <div class="dg" data-diagram data-ui-cycles="1" data-dg-phone="loop" role="img" aria-label="{{ t.work.eks_aria }}"><script type="application/json">{"layout":"lanes","alt":"An EKS issue goes to the orchestrator agent on Bedrock AgentCore, whose sub-agents collect logs and settings through the EKS MCP Server, search AWS guides, and suggest a fix without applying it.","input":{"kindCompact":"pill","label":"EKS issue","icon":"kubernetes","sub":"Reported trouble"},"core":{"label":"Orchestrator","icon":"ui:brain-circuit"},"lanes":[{"kindCompact":"pill","label":"Logs and config","icon":"logos:aws-eks","done":true,"sub":"via EKS MCP Server"},{"kindCompact":"pill","label":"AWS guides","icon":"aws","done":true,"sub":"via AWS Knowledge MCP"},{"kindCompact":"pill","label":"Fix plan","icon":"ui:bot","done":true,"sub":"Suggested, not applied"}]}</script></div>
+          </div>
+        </article>
         <article class="card card--row card--open span-6 m-nolift">
           <h3>{{ t.work.mig_h }}</h3>
           <p>{{ t.work.mig_p }}</p>
           <div class="panel">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:36px;--ay-sm:16px" data-ui-loop>
+            <div class="stage"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:32px;--ay-sm:16px" data-ui-cycles="1">
               <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
                 <div class="ui-pipe__head">
                   <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
@@ -106,11 +89,28 @@
             </div></div>
           </div>
         </article>
-        <article class="card card--row card--open span-6 m-nolift">
-          <h3>{{ t.work.eval_h }}</h3>
-          <p>{{ t.work.eval_p }}</p>
-          <div class="panel">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:16px">
+        <article class="card card--row card--open span-12 m-nolift card--chat">
+          <h3>{{ t.work.chat_h }}</h3>
+          <div class="panel-pair">
+            <div class="pair-col"><p>{{ t.work.chat_lat_p }}</p>
+            <div class="panel" role="img" aria-label="{{ t.work.lat_aria }}">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:40px;--ay-sm:20px">
+                <div class="ui ui-panel lat" aria-hidden="true">
+                  <div class="lat__head"><span class="ui-title">Mean response time</span><span class="ui-spacer"></span><span class="ui-meta">mock load</span></div>
+                  <div class="lat__row"><span>Before</span><span class="lat__bar"><i style="--w:100%"></i></span><b>15.0&nbsp;s</b></div>
+                  <div class="lat__row is-on"><span>After</span><span class="lat__bar"><i style="--w:40%"></i></span><b>6.0&nbsp;s</b></div>
+                  <ul class="lat__list">
+                    <li><span>Batched chat-history writes</span><b>−2&nbsp;s</b></li>
+                    <li><span>OpenSearch pre-search, no LLM rewrite</span><b>fewer calls</b></li>
+                    <li><span>Merged sequential tool calls</span><b>−1.2 turns</b></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+            </div>
+            <div class="pair-col"><p>{{ t.work.chat_eval_p }}</p>
+            <div class="panel">
+            <div class="stage"><div class="at-rise fit" data-ui-cycles="1" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px">
               <div class="ui ui-panel ui-checks" data-ui="checklist">
                 <div class="ui-checks__head">
                   <div class="ui-title">Evaluation run, prompt v14</div>
@@ -127,6 +127,8 @@
                 </ul>
               </div>
             </div></div>
+          </div>
+            </div>
           </div>
         </article>
       </div>

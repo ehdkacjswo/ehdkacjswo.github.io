@@ -1,0 +1,65 @@
+/*
+  Home-page data motion on GSAP + ScrollTrigger (assets/gsap/, loaded with defer before this module).
+  - IRID charts (.mrr): bars grow from zero and their numbers tick up, one row after another.
+  - Latency card (.lat): the "After" bar shrinks from the 15 s width to 6 s, then the causes appear.
+  The markup already holds the final state, so no JS, reduced motion, <html data-motion="off"> and
+  headless screenshots (unless data-motion="live") all show the finished charts.
+*/
+const { gsap, ScrollTrigger } = window;
+const html = document.documentElement;
+const shot = /HeadlessChrome/.test(navigator.userAgent) && html.dataset.motion !== 'live';
+
+// Rewrite the first number in el's text to v, keeping its decimals and the text around it.
+function setNum(el, text, v) {
+  el.textContent = text.replace(/\d+(?:\.(\d+))?/, (m, d) => v.toFixed(d ? d.length : 0));
+}
+
+const ticked = [];   // [element, final text], restored if the media query stops matching mid-tick
+
+function tick(el, from, to, vars) {
+  const text = el.textContent;
+  const o = { v: from };
+  ticked.push([el, text]);
+  setNum(el, text, from);   // start at the tween's first value, not the final text
+  return gsap.to(o, { v: to, ...vars, onUpdate: () => setNum(el, text, o.v), onComplete: () => { el.textContent = text; } });
+}
+
+function mrr(chart) {
+  const tl = gsap.timeline({ scrollTrigger: { trigger: chart, start: 'top 75%', once: true }, defaults: { ease: 'power3.out' } });
+  let t = 0, inRows = false;
+  for (const el of chart.children) {
+    if (el.classList.contains('mrr__row')) {
+      const num = el.querySelector('b');
+      tl.from(el.querySelector('.mrr__bar i'), { scaleX: 0, transformOrigin: '0 50%', duration: 0.9 }, t);
+      tl.add(tick(num, 0, parseFloat(num.textContent), { duration: 0.9, ease: 'power3.out' }), t);
+      t += 0.12;
+      inRows = true;
+    } else {
+      if (inRows) t = tl.duration() - 0.3;   // the next chart starts as the one above settles
+      inRows = false;
+      tl.from(el, { opacity: 0, y: 8, duration: 0.4 }, t);
+    }
+  }
+}
+
+function latency(panel) {
+  const after = panel.querySelector('.lat__row.is-on');
+  const bar = after.querySelector('.lat__bar i'), num = after.querySelector('b');
+  const before = parseFloat(panel.querySelector('.lat__row:not(.is-on) b').textContent);
+  const now = parseFloat(num.textContent);
+  const tl = gsap.timeline({ scrollTrigger: { trigger: panel, start: 'top 75%', once: true } });
+  tl.from(bar, { scaleX: before / now, transformOrigin: '0 50%', duration: 1.2, ease: 'power2.inOut' }, 0.3)
+    .add(tick(num, before, now, { duration: 1.2, ease: 'power2.inOut' }), 0.3)
+    .from(panel.querySelectorAll('.lat__list li'), { opacity: 0, y: 6, duration: 0.4, stagger: 0.15, ease: 'power2.out' }, '-=0.3');
+}
+
+if (gsap && ScrollTrigger && html.dataset.motion !== 'off' && !shot) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    // created top to bottom: the latency card sits above the research section
+    document.querySelectorAll('.lat').forEach(latency);
+    document.querySelectorAll('.mrr').forEach(mrr);
+    return () => ticked.splice(0).forEach(([el, text]) => { el.textContent = text; });
+  });
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}

@@ -35,7 +35,7 @@ en:
     window_aria: The EKS troubleshooting agent finds why pods crash after a release and suggests a fix
   work:
     h2: Selected work.
-    sub: Four projects at LG CNS since 2025.
+    sub: Three projects at LG CNS since 2025.
     eks_h: EKS troubleshooting agent
     eks_p: "A multi-agent system I built alone in two months. An orchestrator on Claude Haiku runs five sub-agents through a state machine, reads the cluster through the EKS and AWS Knowledge MCP servers, and suggests fixes without touching the cluster. Strands Agents on Bedrock AgentCore, all in Terraform."
     eks_aria: An EKS issue goes to the orchestrator agent, whose sub-agents gather cluster data, search AWS guides and suggest a reviewed fix
@@ -136,7 +136,7 @@ ko:
     window_aria: EKS 트러블슈팅 에이전트가 배포 후 파드가 계속 재시작되는 원인을 찾고 해결 방법을 제안하는 화면
   work:
     h2: 주요 프로젝트.
-    sub: 2025년부터 LG CNS에서 맡은 네 가지.
+    sub: 2025년부터 LG CNS에서 맡은 세 프로젝트.
     eks_h: EKS 트러블슈팅 에이전트
     eks_p: "두 달 동안 혼자 만든 멀티 에이전트 시스템입니다. Claude Haiku 기반 오케스트레이터가 상태 머신으로 하위 에이전트 다섯 개를 움직이고, EKS·AWS Knowledge MCP 서버로 클러스터와 문서를 읽은 뒤 클러스터는 건드리지 않고 해결 방법만 제안합니다. Bedrock AgentCore 위의 Strands Agents이고, 인프라는 모두 Terraform으로 관리합니다."
     eks_aria: EKS 문제를 받은 오케스트레이터 에이전트가 하위 에이전트로 클러스터 정보를 모으고, AWS 가이드를 찾고, 검토한 해결 방법을 제안하는 흐름

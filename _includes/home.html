@@ -1,0 +1,240 @@
+<!-- type: software (a personal portfolio of an AI agent and cloud platform engineer; site-kind software)
+     deal: hero centred, palette green-black-bone (dark grade) with a bone light grade from start.mjs brand
+           (follow-system theme, the user's choice), type geist, radius sharp (developer tools),
+           nav nav-centre (nav-cards dealt; no photographs, so dealt again to nav-centre), close close-word,
+           footer footer-columns, rhythm dark-band (#research), buttons pill, mark wordmark, ground sand,
+           effect grain-gradient in the hero window
+     moments: line-carries-colour on #research (the dark band arrives), liquid-type on #writing (the blog's headline)
+     plan (1440x900): hero 1 · #work 2 (four project cards) · #research 1 (dark band) · #experience 1 ·
+           #writing 1 · footer.closing 1 -->
+{%- assign t = site.data.home[page.lang] | default: site.data.home.en -%}
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <h1 id="hero-h">{{ t.hero.h1 }}</h1>
+        <p class="hero__lead">{{ t.hero.lead }}</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:{{ site.author.email }}">{{ t.nav.email }}</a><a class="btn btn--secondary" href="{{ '/blog/' | relative_url }}">{{ t.hero.blog }}</a></div>
+      </div>
+      <div class="hero__window" data-fx="grain-gradient" data-fx-seed="7" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"grainMotion":0}' role="img" aria-label="{{ t.hero.window_aria }}">
+        <div class="ly-piece d-win d-win--dark" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>EKS troubleshooter</b> · staging cluster</span><span class="sp"></span><span>AgentCore · Strands</span></div>
+          <div class="d-win__body">
+            <div class="inbox">
+              <div class="q">Incidents</div>
+              <div class="t is-on"><i style="background:#9fc7b8">CR</i><b>checkout-api</b><time>10:42</time><span>CrashLoopBackOff after release 41</span></div>
+              <div class="t"><i style="background:#e3c79b">PD</i><b>search-indexer</b><time>09:15</time><span>Pending: no node fits the request</span></div>
+              <div class="t"><i style="background:#b9c6d6">OK</i><b>ingress</b><time>08:02</time><span>Resolved · target group re-registered</span></div>
+            </div>
+            <div class="convo">
+              <div class="d-chat" data-ly-steps="900">
+                <div class="d-msg d-msg--me">Pods in checkout-api crash since the last deploy. Why?</div>
+                <div class="d-tool" data-step>Reading pod events, CloudWatch logs and Helm release 41</div>
+                <div class="d-msg d-msg--bot" data-step>Release 41 reads DB_HOST from a secret that External Secrets has not synced yet. Re-sync it and restart the deployment?<small>3 sources</small></div>
+                <div class="acts" data-step><span>Run the fix</span><span>Show evidence</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2 g2m" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="work-h">{{ t.work.h2 }} <span class="muted">{{ t.work.sub }}</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>{{ t.work.eks_h }}</h3>
+            <p>{{ t.work.eks_p }}</p>
+            <div class="panel">
+              <div class="dg" data-diagram data-dg-still data-dg-phone="loop" role="img" aria-label="{{ t.work.eks_aria }}"><script type="application/json">{"layout":"lanes","alt":"An EKS alert goes to the supervisor agent, which finds the root cause, applies the fix and logs the trace.","input":{"kindCompact":"pill","label":"EKS alert","icon":"kubernetes","sub":"CloudWatch"},"core":{"label":"Supervisor agent","icon":"ui:bot"},"lanes":[{"kindCompact":"pill","label":"Diagnose","icon":"logos:aws-cloudwatch","done":true,"sub":"Logs and events"},{"kindCompact":"pill","label":"Fix","icon":"logos:aws-eks","done":true,"sub":"AWS MCP Servers"},{"kindCompact":"pill","label":"Trace","icon":"langfuse","done":true,"sub":"Langfuse"}]}</script></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift card--lat">
+            <h3>{{ t.work.lat_h }}</h3>
+            <p>{{ t.work.lat_p }}</p>
+            <div class="panel" role="img" aria-label="{{ t.work.lat_aria }}">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:20px">
+                <div class="ui ui-panel lat" aria-hidden="true">
+                  <div class="lat__head"><span class="ui-title">Mean response time</span><span class="ui-spacer"></span><span class="ui-meta">mock load</span></div>
+                  <div class="lat__row"><span>Before</span><span class="lat__bar"><i style="--w:100%"></i></span><b>15.0&nbsp;s</b></div>
+                  <div class="lat__row is-on"><span>After</span><span class="lat__bar"><i style="--w:40%"></i></span><b>6.0&nbsp;s</b></div>
+                  <ul class="lat__list">
+                    <li><span>Batched chat-history writes</span><b>−2&nbsp;s</b></li>
+                    <li><span>OpenSearch pre-search, no LLM rewrite</span><b>fewer calls</b></li>
+                    <li><span>Merged sequential tool calls</span><b>−1.2 turns</b></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>{{ t.work.mig_h }}</h3>
+          <p>{{ t.work.mig_p }}</p>
+          <div class="panel">
+            <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:36px;--ay-sm:16px" data-ui-loop>
+              <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
+                <div class="ui-pipe__head">
+                  <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
+                  <span class="ui-pipe__repo">rating/web</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">main</code>
+                  <span class="ui-pipe__run">#212</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>2m 10s</span></span>
+                  <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Passed">Running</span>
+                </div>
+                <div class="ui-pipe__commit">
+                  <span class="ui-avatar" data-tone="4">DL</span>
+                  <span class="ui-pipe__msg">Cache base layers</span>
+                  <code class="ui-pipe__sha">4c1e9a0</code>
+                  <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Re-run">Cancel</button>
+                </div>
+                <ol class="ui-pipe__steps">
+                  <li class="ui-pipe__step is-done" data-step="checkout"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="gitlab" src="{{ '/assets/icons/gitlab.svg' | relative_url }}" alt=""></span><span class="ui-pipe__nm">Checkout</span></span><code class="ui-pipe__cmd">git fetch</code><span class="ui-pipe__time" data-time>5s</span><span class="ui-pipe__bar"><i></i></span></li>
+                  <li class="ui-pipe__step is-done" data-step="trigger"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="jenkins" src="{{ '/assets/icons/jenkins.svg' | relative_url }}" alt=""></span><span class="ui-pipe__nm">Agent pod</span></span><code class="ui-pipe__cmd">jenkins on eks</code><span class="ui-pipe__time" data-time>12s</span><span class="ui-pipe__bar"><i></i></span></li>
+                  <li class="ui-pipe__step is-run" data-step="build" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="docker" src="{{ '/assets/icons/docker.svg' | relative_url }}" alt=""></span><span class="ui-pipe__nm">Build</span></span><code class="ui-pipe__cmd">rootless, cached</code><span class="ui-pipe__time" data-time="1m 04s">38s</span><span class="ui-pipe__bar"><i></i></span></li>
+                  <li class="ui-pipe__step" data-step="sync"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="argo" src="{{ '/assets/icons/argo.svg' | relative_url }}" alt=""></span><span class="ui-pipe__nm">Sync</span></span><code class="ui-pipe__cmd">argocd app sync</code><span class="ui-pipe__time" data-time="20s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+                  <li class="ui-pipe__step" data-step="rollout"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="kubernetes" src="{{ '/assets/icons/kubernetes.svg' | relative_url }}" alt=""></span><span class="ui-pipe__nm">Rollout</span></span><code class="ui-pipe__cmd">eks rollout</code><span class="ui-pipe__time" data-time="29s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+                </ol>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>{{ t.work.eval_h }}</h3>
+          <p>{{ t.work.eval_p }}</p>
+          <div class="panel">
+            <div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head">
+                  <div class="ui-title">Evaluation run, prompt v14</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-checks-count>2 of 5</div>
+                </div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Names the product asked about</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Follows the response rules</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Passes Bedrock Guardrails</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Masks personal data</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No regression on v13 cases</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="research" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="research-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="research-h">{{ t.research.h2 }} <span class="muted">{{ t.research.sub }}</span></h2>
+      </div>
+      <div class="grid grid--top research">
+        <div class="span-6 stack-5">
+          <p class="t-lead">{{ t.research.lead }}</p>
+          <dl class="research__facts">
+            {%- for f in t.research.facts %}
+            <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>
+            {%- endfor %}
+          </dl>
+        </div>
+        <div class="span-6 start-7 frame research__chart" data-visual role="img" aria-label="{{ t.research.chart_aria }}">
+          <div class="mrr" aria-hidden="true">
+            <p class="mrr__title">{{ t.research.mrr_title }}</p>
+            <div class="mrr__row is-on"><span>IRID</span><span class="mrr__bar"><i style="--w:100%"></i></span><b>0.578</b></div>
+            <div class="mrr__row"><span>Fonte</span><span class="mrr__bar"><i style="--w:93.6%"></i></span><b>0.541</b></div>
+            <div class="mrr__row"><span>{{ t.research.b2c }}</span><span class="mrr__bar"><i style="--w:77.2%"></i></span><b>0.446</b></div>
+            <p class="mrr__note">{{ t.research.note }}</p>
+            <p class="mrr__title mrr__title--2">{{ t.research.steps_title }}</p>
+            <div class="mrr__row"><span>Fonte</span><span class="mrr__bar"><i style="--w:90.7%"></i></span><b>3.486</b></div>
+            <div class="mrr__row"><span>IRID</span><span class="mrr__bar"><i style="--w:100%"></i></span><b>3.842</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" style="--hm: 2" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experience-h">{{ t.experience.h2 }}</h2>
+      </div>
+      <div class="grid grid--top">
+        <ol class="rows xp span-6">
+          {%- for r in t.experience.rows %}
+          <li><span class="rows__name">{{ r.name }}</span><p>{{ r.p }}</p><span class="rows__value">{{ r.when }}</span></li>
+          {%- endfor %}
+        </ol>
+        <div class="span-6 start-7 frame certs-frame" role="img" aria-label="{{ t.experience.certs_aria }}">
+          <div class="ui ui-panel certs" aria-hidden="true">
+            <div class="certs__head"><span class="ui-title">{{ t.experience.certs }}</span><span class="ui-spacer"></span><span class="ui-meta">{{ t.experience.certs_n }}</span></div>
+            <ul class="cert-list">
+              <li><span>AWS Certified DevOps Engineer<small>Professional</small></span><img class="cert-list__ic" data-icon="aws" src="{{ '/assets/icons/aws.svg' | relative_url }}" alt=""></li>
+              <li><span>AWS Certified Generative AI Developer<small>Professional</small></span><img class="cert-list__ic" data-icon="aws" src="{{ '/assets/icons/aws.svg' | relative_url }}" alt=""></li>
+              <li><span>Claude Certified Architect<small>Professional</small></span><img class="cert-list__ic" data-icon="claude" src="{{ '/assets/icons/claude.svg' | relative_url }}" alt=""></li>
+              <li><span>Claude Certified Developer<small>Foundations</small></span><img class="cert-list__ic" data-icon="claude" src="{{ '/assets/icons/claude.svg' | relative_url }}" alt=""></li>
+            </ul>
+            <div class="certs__head"><span class="ui-title">{{ t.experience.tools }}</span></div>
+            <ul class="tool-grid">
+              {%- assign tools = "python,kubernetes,terraform,helm,argo,jenkins,gitlab,docker,prometheus,grafana,langfuse,opensearch" | split: "," -%}{%- for t in tools %}<li><img data-icon="{{ t }}" src="{{ '/assets/icons/' | append: t | append: '.svg' | relative_url }}" alt=""></li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="writing" aria-labelledby="writing-h">
+    <div class="wrap">
+      <div class="grid grid--top writing">
+      <div class="span-6 section-head" data-moment="liquid-type">
+        <h2 id="writing-h" class="mo-lt__type">{{ t.writing.h2 }}</h2>
+        <p class="t-lead writing__lead">{{ t.writing.lead }}</p>
+      </div>
+      <div class="span-6 start-7">
+      <ul class="post-rows">
+        {%- for post in site.posts limit: 3 %}
+        <li><a class="post-rows__link" href="{{ post.url | relative_url }}"{% if post.lang == 'ko' %} lang="ko"{% endif %}><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: t.date_format }}</time><span class="post-rows__title">{{ post.title }}</span><span class="post-rows__tags">{{ post.tags | join: ' · ' }}</span></a></li>
+        {%- endfor %}
+      </ul>
+      <p><a class="link" href="{{ '/blog/' | relative_url }}">{{ t.writing.all }}</a></p>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">{{ t.close.h2 }}</h2><p class="t-lead">{{ t.close.lead }}</p></div>
+        <a class="btn btn--primary" href="mailto:{{ site.author.email }}">{{ t.nav.email }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">{{ t.close.word }}</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top">{% if page.lang == 'ko' %}{{ site.author.name_ko }}{% else %}{{ site.author.name }}{% endif %}</a>
+          <p class="footer__lede">{{ t.close.lede }}</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>{{ t.close.site }}</h3><ul><li><a href="#work">{{ t.nav.work }}</a></li><li><a href="#research">{{ t.nav.research }}</a></li><li><a href="#experience">{{ t.nav.experience }}</a></li><li><a href="{{ '/blog/' | relative_url }}">{{ t.nav.blog }}</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>{{ t.close.elsewhere }}</h3><ul><li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li><li><a href="{{ site.author.linkedin }}">LinkedIn</a></li><li><a href="{{ '/feed.xml' | relative_url }}">{{ t.close.rss }}</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {{ site.time | date: '%Y' }} Doam Lee</span>
+        <span>{{ t.close.legal }}</span>
+      </div>
+    </div>
+  </div>
+</footer>

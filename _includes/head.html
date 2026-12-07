@@ -2,7 +2,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
 {% seo title=false %}
-<title>{% if page.title %}{{ page.title }} · Doam Lee{% else %}Doam Lee: AI agent and cloud platform engineer in Seoul{% endif %}</title>
+{%- assign t = site.data.home[page.lang] | default: site.data.home.en -%}
+<title>{% if page.title %}{{ page.title }} · Doam Lee{% else %}{{ t.title }}{% endif %}</title>
+{%- if page.url == t.home_url %}
+<link rel="alternate" hreflang="en" href="{{ site.data.home.en.home_url | absolute_url }}">
+<link rel="alternate" hreflang="ko" href="{{ site.data.home.ko.home_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.data.home.en.home_url | absolute_url }}">
+<!-- the home page's language: a saved choice wins; with none, a Korean browser opens /ko/ -->
+<script>try{var l=localStorage.getItem('lang'),k={{ page.lang | jsonify }};if(k==='en'?(l?l==='ko':/^ko\b/i.test(navigator.language||'')):l==='en')location.replace({{ t.alt_url | relative_url | jsonify }}+location.search+location.hash)}catch(e){}</script>
+{%- endif %}
 <meta property="og:image" content="{{ '/share.jpg' | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
@@ -18,6 +26,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 {%- if page.lang == 'ko' %}
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+{%- elsif page.url == site.data.home.en.home_url %}
+<!-- only the three letters of the language switch -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500&text=%ED%95%9C%EA%B5%AD%EC%96%B4&display=swap" rel="stylesheet">
 {%- endif %}
 <link rel="stylesheet" href="{{ '/assets/system.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/ui/cards.css' | relative_url }}">

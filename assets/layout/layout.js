@@ -210,7 +210,7 @@ function steps(box) {
   const set = n => items.forEach((s, k) => s.classList.toggle('is-off', k >= n));
   const done = () => set(items.length);
   done();
-  if (reduced() || phone() || other()) return;
+  if (reduced() || other()) return;
   ui.loop(box, async api => {
     await api.wait(hold);
     set(0);

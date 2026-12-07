@@ -35,6 +35,8 @@
 }
 html[lang="ko"] { --font-text: "Geist", "Noto Sans KR", system-ui, sans-serif; --font-display: "Geist", "Noto Sans KR", system-ui, sans-serif; }
 [lang="ko"] { word-break: keep-all; }
+/* Hangul set at Geist's tight tracking collides; open it up a little */
+html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; }
 
 /* ---------------------------------------------------------------- theme toggle (a nav control, 44px) */
 .theme-toggle { width: var(--btn-h); height: var(--btn-h); display: inline-grid; place-items: center; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: var(--r-btn); background: transparent; color: var(--ink); cursor: pointer; }
@@ -76,7 +78,7 @@ html[lang="ko"] { --font-text: "Geist", "Noto Sans KR", system-ui, sans-serif; -
 @media (max-width: 639px) {
   .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; }
   .d-win__bar .sp ~ span { display: none; }
-  .d-chat { font-size: 13px; padding: 12px 14px; } .d-tool, .d-msg small { display: none; }
+  .d-chat { font-size: 13px; padding: 12px 14px; } .d-msg small { display: none; }
 }
 
 .hero--centred .hero__lead { color: var(--ink); }
@@ -92,12 +94,9 @@ html[lang="ko"] { --font-text: "Geist", "Noto Sans KR", system-ui, sans-serif; -
 #work .panel:has(> .dg) { background-image: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { #work .panel { --p-h: 260px; } #work .card > p { -webkit-line-clamp: unset; } }
 @media (max-width: 639px) {
-  #work .panel { --p-h: 180px; height: var(--p-h); flex: none; }
+  #work .panel { --p-h: 280px; height: var(--p-h); flex: none; }
   #work .panel:has(> .dg) { height: auto; }
-  #work .card--lat { display: none; }
-  #work .section-head .muted { display: none; }
   #work .card > p { margin-bottom: 0; }
-  .research__facts > div:nth-child(n+3) { display: none; }
   .research__facts { margin-top: var(--s-5); padding-top: var(--s-5); }
   #research .section-head { margin-bottom: var(--s-5); }
 }
@@ -114,7 +113,6 @@ html[lang="ko"] { --font-text: "Geist", "Noto Sans KR", system-ui, sans-serif; -
 .lat__list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
 .lat__list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
 .lat__list b { font-weight: 500; white-space: nowrap; }
-@media (max-width: 639px) { .lat__list li:nth-child(n+3) { display: none; } }
 
 /* ---------------------------------------------------------------- research (on the inverse ground) */
 .research__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-5); margin: var(--s-7) 0 0; }
@@ -130,7 +128,7 @@ html[lang="ko"] { --font-text: "Geist", "Noto Sans KR", system-ui, sans-serif; -
 .mrr__row.is-on .mrr__bar i { background: var(--accent); }
 .mrr__note { margin: 0; font-size: var(--t-small); color: var(--muted); }
 .mrr__title--2 { margin-top: var(--s-5); }
-@media (max-width: 639px) { .research__chart { padding: var(--s-5); } .mrr__title--2, .mrr__title--2 ~ .mrr__row { display: none; } .mrr__row { grid-template-columns: 1fr 3.5rem; } .mrr__row .mrr__bar { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 639px) { .research__chart { padding: var(--s-5); } .mrr__row { grid-template-columns: 1fr 3.5rem; } .mrr__row .mrr__bar { grid-column: 1 / -1; grid-row: 2; } }
 
 /* ---------------------------------------------------------------- experience */
 .xp { margin: 0; padding: 0; list-style: none; }
@@ -233,15 +231,13 @@ html[lang="ko"] { --font-text: "Geist", "Noto Sans KR", system-ui, sans-serif; -
 /* the diagram's tile captions stay on one line */
 /* writing: its rows sit in the middle of the screen */
 #writing > .wrap > .grid { align-content: center; flex: 1 1 auto; }
-@media (max-width: 639px) {
-  #work .panel { --p-h: 200px; }
-  .footer__lede { display: none; }
-}
 #research.mo-lc { --mo-gap: 24px; }
 .writing__lead { margin-top: var(--s-6); max-width: 36ch; color: var(--muted); }
-/* tablet and phone: trim what a single screen cannot hold */
+/* tablet: trim what a single screen cannot hold */
 @media (max-width: 1023px) {
   .mrr__note { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
   .research__chart { padding: var(--s-5); }
   .research__facts { margin-top: var(--s-5); gap: var(--s-4) var(--s-5); }
 }
@@ -251,16 +247,12 @@ html[lang="ko"] { --font-text: "Geist", "Noto Sans KR", system-ui, sans-serif; -
 }
 @media (max-width: 639px) {
   .mrr { gap: var(--s-3); }
-  .research__facts { display: none; }
-  #work .card > p { display: none; }
-  .footer__legal span:last-child { display: none; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .xp > li:nth-child(n+5) { display: none; }
   #writing .mo-lt__type { font-size: clamp(72px, 9vw, 104px); max-width: 8ch; }
 }
 @media (max-width: 639px) {
-  .ui-pipe__step:nth-child(n+4) { display: none; }
   #contact .closing__links .grid { row-gap: var(--s-5); }
 }
 /* tablet: the research chart takes the rest of the screen, so the band ends on its content */
@@ -268,5 +260,32 @@ html[lang="ko"] { --font-text: "Geist", "Noto Sans KR", system-ui, sans-serif; -
   #research .research { flex: 1 1 auto; grid-template-rows: auto 1fr; }
 }
 @media (max-width: 639px) { .footer__legal { margin-top: var(--s-4); padding-top: var(--s-4); } }
-/* a phone holds the diagram still: no colour fade when it scrolls in */
-@media (max-width: 639px) { #work .dg *, #work .dg *::before, #work .dg *::after { transition: none !important; } }
+
+/* ---------------------------------------------------------------- language switch (home page nav) */
+.lang-toggle { height: var(--btn-h); min-width: var(--btn-h); padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: var(--r-btn); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; font-family: var(--font-text), "Noto Sans KR", sans-serif; }
+.lang-toggle:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+@media (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .lang-toggle { display: inline-flex; } .nav:not(.is-open) .nav__actions { gap: var(--s-2); } }
+/* under 380px the switch, the email button and the menu do not fit beside the name: email waits in the sheet and the hero */
+@media (max-width: 379px) { .nav:not(.is-open) .nav__actions:has(.lang-toggle) > .btn--primary { display: none; } }
+
+/* ---------------------------------------------------------------- phone: sections fit their content and the pictures run edge to edge
+   The desktop keeps one section per screen; on a phone that rule left half-empty screens, so each
+   section here is as tall as what it holds, and every visual (hero window, work panels, research chart,
+   certificates) spans the full width of the screen with square edges. */
+@media (max-width: 639px) {
+  main > :is(section, .section):not(.hero), footer.closing { min-height: 0; padding: var(--s-9) 0 var(--s-8); }
+  main > :is(section, .section).g2m > .wrap { display: flex; flex-direction: column; row-gap: var(--s-6); }
+  #work > .wrap > .grid:last-child, #work > .wrap > .group > .grid:last-child { flex: none; }
+  #writing > .wrap > .grid { flex: none; }
+  .hero--centred .hero__window, #work .card--open > .panel, .research__chart, .certs-frame {
+    margin-inline: calc(-1 * var(--gut)); border-radius: 0;
+  }
+  .hero--centred .hero__window { min-height: 0; flex: 0 0 auto; height: 380px; }
+  .hero--centred .hero__window > .ly-piece { left: var(--gut); width: calc(100% - 2 * var(--gut)); }
+  .research__chart, .certs-frame { padding: var(--s-6) var(--gut); }
+  .post-rows { gap: 0; }
+  #work .panel:has(.ui-pipe) { --p-h: 340px; }
+  #experience .rows > li > p { grid-column: 1 / -1; }
+  #writing .writing { row-gap: var(--s-6); }
+  #writing .section-head { margin-bottom: 0; }
+}

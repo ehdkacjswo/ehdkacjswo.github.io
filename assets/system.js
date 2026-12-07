@@ -474,10 +474,10 @@ async function visuals() {
   if (!grounds.length && !frags.length && !glows.length) return;
   // only the hero's ground moves, and not when its frame holds an object (assets/objects: data-print),
   // which is then that visual's one motion and its pause button the only one in the corner. On a phone
-  // (under 640px), on kind other and on a place nothing loops: the hero's ground is drawn once like the
-  // rest and every fragment holds its finished picture (as most good sites cut motion there), so no
-  // pause button covers the UI. A held fragment still plays while the pointer is on its card.
-  const phone = window.matchMedia('(max-width: 639px)').matches || kindOther();
+  // on kind other and on a place nothing loops: the hero's ground is drawn once like the rest and every
+  // fragment holds its finished picture. A phone moves like a desktop (this site's choice); a fragment
+  // held there still plays while the pointer is on its card.
+  const phone = kindOther();
   const box = el => el.closest('.frame, .panel__screen, .panel') || el;
   const moving = phone ? [] : grounds.filter(el => el.closest('.hero, .section--hero') && !box(el).querySelector('[data-print], [data-scene]'));
   const live = el => moving.includes(el);

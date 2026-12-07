@@ -125,7 +125,7 @@ export async function start(root, opts) {
 
 /*
   The motion plan, as system.js deals it: once the page marks a loop (data-ui-loop), every fragment
-  that is not that loop or inside one is held still; on a phone (under 640px), on kind other
+  that is not that loop or inside one is held still; on kind other
   (<meta name="site-kind" content="other">) and on a place nothing runs by itself, voice included.
   A page with no data-ui-loop anywhere leaves every fragment to loop (a gallery of the kit).
 */
@@ -135,10 +135,9 @@ export function plan(root = document) {
   if (!doc.querySelector || !doc.querySelector('[data-ui-loop]')) return;
   const kind = doc.querySelector('meta[name="site-kind"]');
   const other = (doc.documentElement && doc.documentElement.dataset.type === 'place') || (!!kind && kind.content.trim().toLowerCase() === 'other');
-  const phone = other || (typeof matchMedia === 'function' && matchMedia('(max-width: 639px)').matches);
   for (const el of root.querySelectorAll('[data-ui-load], [data-ui]')) {
     if (el.parentElement && el.parentElement.closest('[data-ui-load]')) continue;   // inside a loaded one
-    if (phone || !el.closest(LOOPS)) el.setAttribute('data-ui-still', '');
+    if (other || !el.closest(LOOPS)) el.setAttribute('data-ui-still', '');
   }
 }
 

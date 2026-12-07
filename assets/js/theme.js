@@ -15,3 +15,8 @@
   mq.addEventListener('change', label);
   label();
 })();
+
+// Language switch on the home page: the click saves the reader's choice, so the next visit opens it.
+document.querySelectorAll('[data-lang-set]').forEach(function (a) {
+  a.addEventListener('click', function () { try { localStorage.setItem('lang', a.dataset.langSet); } catch (e) {} });
+});

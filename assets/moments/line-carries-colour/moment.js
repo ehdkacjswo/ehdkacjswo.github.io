@@ -46,13 +46,14 @@ export default function (root, opts, lib) {
     const vh = innerHeight;
     const rise = lib.clamp((vh * 0.98 - r.top) / (vh * 0.78));          // 0: the section's top at the screen's foot; 1: a fifth down
     const k = lib.ease.smooth(start, 1, rise);                          // the line's climb, 0 at its foot, 1 at the top
+    const done = k >= 0.999;
+    // toggled before the stage is measured: under .is-open it is display:none, measures 0 tall, and the cover would fill it for a frame
+    if (done !== open) { open = done; root.classList.toggle('is-open', done); if (done) bl.release(); }
+    if (done) return;
     const sr = stage.getBoundingClientRect(), gy = sr.top - r.top, h = sr.height;
     const cut = (1 - k) * h;                                            // the line's place in the stage's own coordinates
     root.style.setProperty('--mo-cut', `${cut.toFixed(1)}px`);
     root.style.setProperty('--mo-below', `${(h - cut).toFixed(1)}px`);
-    const done = k >= 0.999;
-    if (done !== open) { open = done; root.classList.toggle('is-open', done); if (done) bl.release(); }
-    if (done) return;
     // a block appears once the line is above the whole of it, then fades in over the next stretch of the climb;
     // a block near the stage's top gets a shorter stretch, so it is whole when the line reaches the top (no jump at is-open)
     const soft = Math.max(48, h * 0.12);

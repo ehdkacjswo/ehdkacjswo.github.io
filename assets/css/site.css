@@ -294,3 +294,6 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
   #writing .writing { row-gap: var(--s-6); }
   #writing .section-head { margin-bottom: 0; }
 }
+/* evaluation card: a passed check keeps its label plain; a strikethrough read as "failed" or "dropped" */
+.ui-checks .ui-check__label::after { content: none; }
+.ui-checks .ui-check.is-done .ui-check__label { color: inherit; }

@@ -31,7 +31,7 @@
                 <div class="d-msg d-msg--me">Pods in checkout-api crash since the last deploy. Why?</div>
                 <div class="d-tool" data-step>Reading pod events, CloudWatch logs and Helm release 41</div>
                 <div class="d-msg d-msg--bot" data-step>Release 41 reads DB_HOST from a secret that External Secrets has not synced yet. Re-sync it and restart the deployment?<small>3 sources</small></div>
-                <div class="acts" data-step><span>Run the fix</span><span>Show evidence</span></div>
+                <div class="acts" data-step><span>Copy fix steps</span><span>Show evidence</span></div>
               </div>
             </div>
           </div>
@@ -51,7 +51,7 @@
             <h3>{{ t.work.eks_h }}</h3>
             <p>{{ t.work.eks_p }}</p>
             <div class="panel">
-              <div class="dg" data-diagram data-dg-still data-dg-phone="loop" role="img" aria-label="{{ t.work.eks_aria }}"><script type="application/json">{"layout":"lanes","alt":"An EKS alert goes to the supervisor agent, which finds the root cause, applies the fix and logs the trace.","input":{"kindCompact":"pill","label":"EKS alert","icon":"kubernetes","sub":"CloudWatch"},"core":{"label":"Supervisor agent","icon":"ui:bot"},"lanes":[{"kindCompact":"pill","label":"Diagnose","icon":"logos:aws-cloudwatch","done":true,"sub":"Logs and events"},{"kindCompact":"pill","label":"Fix","icon":"logos:aws-eks","done":true,"sub":"AWS MCP Servers"},{"kindCompact":"pill","label":"Trace","icon":"langfuse","done":true,"sub":"Langfuse"}]}</script></div>
+              <div class="dg" data-diagram data-dg-still data-dg-phone="loop" role="img" aria-label="{{ t.work.eks_aria }}"><script type="application/json">{"layout":"lanes","alt":"An EKS issue goes to the orchestrator agent, which has sub-agents gather cluster data, search AWS guides, and suggest a reviewed fix.","input":{"kindCompact":"pill","label":"EKS issue","icon":"kubernetes","sub":"Reported trouble"},"core":{"label":"Orchestrator","icon":"claude","sub":"Claude Haiku"},"lanes":[{"kindCompact":"pill","label":"Gather","icon":"logos:aws-eks","done":true,"sub":"EKS MCP Server"},{"kindCompact":"pill","label":"Search guides","icon":"aws","done":true,"sub":"AWS Knowledge MCP"},{"kindCompact":"pill","label":"Suggest","icon":"ui:bot","done":true,"sub":"Reviewed, not applied"}]}</script></div>
             </div>
           </article>
           <article class="card card--row card--open span-6 m-nolift card--lat">
@@ -146,6 +146,7 @@
             <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>
             {%- endfor %}
           </dl>
+          <p><a class="link" href="https://github.com/{{ site.author.github }}/fonte">{{ t.research.code }}</a></p>
         </div>
         <div class="span-6 start-7 frame research__chart" data-visual role="img" aria-label="{{ t.research.chart_aria }}">
           <div class="mrr" aria-hidden="true">
@@ -153,10 +154,12 @@
             <div class="mrr__row is-on"><span>IRID</span><span class="mrr__bar"><i style="--w:100%"></i></span><b>0.578</b></div>
             <div class="mrr__row"><span>Fonte</span><span class="mrr__bar"><i style="--w:93.6%"></i></span><b>0.541</b></div>
             <div class="mrr__row"><span>{{ t.research.b2c }}</span><span class="mrr__bar"><i style="--w:77.2%"></i></span><b>0.446</b></div>
+            <div class="mrr__row"><span>FBL-BERT</span><span class="mrr__bar"><i style="--w:50.3%"></i></span><b>0.291</b></div>
             <p class="mrr__note">{{ t.research.note }}</p>
             <p class="mrr__title mrr__title--2">{{ t.research.steps_title }}</p>
-            <div class="mrr__row"><span>Fonte</span><span class="mrr__bar"><i style="--w:90.7%"></i></span><b>3.486</b></div>
-            <div class="mrr__row"><span>IRID</span><span class="mrr__bar"><i style="--w:100%"></i></span><b>3.842</b></div>
+            <div class="mrr__row is-on"><span>IRID</span><span class="mrr__bar"><i style="--w:85.2%"></i></span><b>3.842</b></div>
+            <div class="mrr__row"><span>{{ t.research.b2c }}</span><span class="mrr__bar"><i style="--w:93.8%"></i></span><b>4.226</b></div>
+            <div class="mrr__row"><span>FBL-BERT</span><span class="mrr__bar"><i style="--w:100%"></i></span><b>4.507</b></div>
           </div>
         </div>
       </div>
@@ -185,7 +188,7 @@
             </ul>
             <div class="certs__head"><span class="ui-title">{{ t.experience.tools }}</span></div>
             <ul class="tool-grid">
-              {%- assign tools = "python,kubernetes,terraform,helm,argo,jenkins,gitlab,docker,prometheus,grafana,langfuse,opensearch" | split: "," -%}{%- for t in tools %}<li><img data-icon="{{ t }}" src="{{ '/assets/icons/' | append: t | append: '.svg' | relative_url }}" alt=""></li>{% endfor %}
+              {%- assign tools = "python,kubernetes,terraform,helm,argo,jenkins,gitlab,docker,prometheus,grafana,opensearch,aws" | split: "," -%}{%- for t in tools %}<li><img data-icon="{{ t }}" src="{{ '/assets/icons/' | append: t | append: '.svg' | relative_url }}" alt=""></li>{% endfor %}
             </ul>
           </div>
         </div>

@@ -117,6 +117,7 @@ export default function init(root) {
     }
     if (startPassed) { await api.wait(450); return; }
     await api.wait(700);                          // passed: Passed, Re-run and the frozen total, read
+    if (api.last) return;                         // a one-shot board rests on the passed run
     await press(api);
     root.classList.add('is-reset');
     restore();

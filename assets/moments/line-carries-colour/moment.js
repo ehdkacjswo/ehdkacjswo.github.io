@@ -53,9 +53,10 @@ export default function (root, opts, lib) {
     const done = k >= 0.999;
     if (done !== open) { open = done; root.classList.toggle('is-open', done); if (done) bl.release(); }
     if (done) return;
-    // a block appears once the line is above the whole of it, then fades in over the next stretch of the climb
+    // a block appears once the line is above the whole of it, then fades in over the next stretch of the climb;
+    // a block near the stage's top gets a shorter stretch, so it is whole when the line reaches the top (no jump at is-open)
     const soft = Math.max(48, h * 0.12);
-    bl.set(b => lib.ease.smooth(0, 1, ((b.t - gy) - cut) / soft));
+    bl.set(b => lib.ease.smooth(0, 1, ((b.t - gy) - cut) / Math.max(1, Math.min(soft, b.t - gy))));
   }, { mode: 'view' });
   return { destroy() { s.destroy(); if (ro) ro.disconnect(); bl.release(); stage.remove(); root.classList.remove('is-live', 'is-open', `mo-lc--${from}`); } };
 }

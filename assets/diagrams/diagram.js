@@ -1155,7 +1155,8 @@ class Diagram {
   // the loop starts again from its first beat (pointer or focus entering the card); a loop the visitor paused stays paused,
   // a still (phone, reduced motion) stays a still
   restart() {
-    if (this.still || this.userPaused || this.finished || !this.E || !this.E.length) return;
+    // a diagram with a cycle count plays once through: the pointer never sends it back to its first beat
+    if (this.still || this.userPaused || this.finished || this.cycles || !this.E || !this.E.length) return;
     this.t = 0;
     this.stopAt = null;
     this.render(0);
@@ -1416,12 +1417,13 @@ class Diagram {
     const k = clamp((cycle - rest) / end0, 0.25, 1.6);
     this.F.forEach(f => { f.t0 *= k; f.dur *= k; f.hitT *= k; });
     this.T = clamp(end0 * k + rest, 2.5, 4);
+    this.endT = Math.min(this.T - 0.05, end0 * k);   // every pulse arrived, before the rest fades the lines: where a played-out diagram rests
     this.byEdge = this.E.map(() => []);
     this.F.forEach(f => { if (f.e >= 0) this.byEdge[f.e].push(f); });
     this.stillT = this.pickStill();
     this.applyFocus();
     this.bindHover(layer);
-    this.render(this.still || this.finished ? this.stillT : this.t % this.T);
+    this.render(this.still ? this.stillT : this.finished ? this.endT : this.t % this.T);
     this.sync();
   }
 
@@ -1540,7 +1542,7 @@ class Diagram {
       this.stop(); this.render(this.stillT); this.el.classList.add('is-still'); this.pauseButton(); return;
     }
     if (this.cycles && this.t >= this.cycles * this.T) {
-      this.finished = true; this.stop(); this.render(this.stillT); this.pauseButton(); return;
+      this.finished = true; this.stop(); this.render(this.endT); this.pauseButton(); return;
     }
     this.render(this.t % this.T);
     this.raf = requestAnimationFrame(this.tick);

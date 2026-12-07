@@ -321,7 +321,9 @@ function hostListen(host, rec) {
     finished picture without a jump.
   - Held (data-ui-still, or its `cycles` done): it shows still() and plays its cycle only while the
     pointer is on its card, then rests; restart() plays it once. Under reduced motion nothing plays.
-  - `cycles` (or data-ui-cycles on an ancestor) plays that many cycles, then holds; `pause: false` adds
+  - `cycles` (or data-ui-cycles on an ancestor) plays that many cycles, then rests on the picture the
+    last cycle ended on (api.last is true during it, so a cycle can end on its done state instead of going
+    back); the pointer never replays or restarts it, so it never jumps. `pause: false` adds
     no button (the page runs its own). Page loops use this as well:
     ui.loop(el, async api => { ... }, { still: () => showFinished(el) })
 */
@@ -379,6 +381,8 @@ export function loop(root, cycle, { still, rest = 600, rootMargin = '0px', cycle
   });
   const api = {
     get alive() { return !stopped; },
+    /** true during the last cycle of a fragment with a cycle count: it may end on its done state */
+    get last() { return mode === 'run' && !!maxCycles && played + 1 >= maxCycles; },
     /** the cycle's own clock: ms of cycle time since it started (on screen and not paused) */
     get time() { return began ? performance.now() - t0 - lost : 0; },
     async wait(ms) {
@@ -430,7 +434,7 @@ export function loop(root, cycle, { still, rest = 600, rootMargin = '0px', cycle
     resume() { paused = false; root.classList.remove('is-ui-paused'); inner(true); root.dispatchEvent(new CustomEvent('ui-pause', { detail: { paused: false } })); flush(); },
     /** from the top: a loop starts its cycle again at once; a held fragment plays it once */
     restart() {
-      if (stopped || paused) return;
+      if (stopped || paused || maxCycles) return;
       if (want > 0 && began && performance.now() - began < QUARTER) return;
       abort(AGAIN);
       needRest = false;
@@ -467,7 +471,7 @@ export function loop(root, cycle, { still, rest = 600, rootMargin = '0px', cycle
     running: () => !stopped && mode === 'run',
     restart: () => ctl.restart(),
     hover(on) {
-      if (stopped || mode !== 'held') return;
+      if (stopped || mode !== 'held' || maxCycles) return;
       hovering = on && !paused;
       if (hovering && want <= 0) { want = 1; kick(); }
       // leaving: the cycle under way plays to its end and rests on the finished picture
@@ -506,9 +510,11 @@ export function loop(root, cycle, { still, rest = 600, rootMargin = '0px', cycle
         }
         began = 0;
         want--;
-        if (mode === 'run' && maxCycles && ++played >= maxCycles) { mode = 'held'; want = 0; }
+        const ended = mode === 'run' && maxCycles && ++played >= maxCycles;
+        if (ended) { mode = 'held'; want = 0; }
         if (mode === 'held' && hovering) want = Math.max(want, 1);     // again while the pointer stays
-        if (want <= 0) show();
+        if (ended) tidy(root);                                         // rests on the last cycle's end picture
+        else if (want <= 0) show();
       } catch (e) {
         began = 0;
         if (e === STOP) return;

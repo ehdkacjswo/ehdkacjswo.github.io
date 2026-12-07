@@ -17,9 +17,10 @@ function setNum(el, text, v) {
 
 const ticked = [];   // [element, final text], restored if the media query stops matching mid-tick
 
-// The text keeps its final value until the chart's timeline starts; start(tl) then resets every number.
+// Every number goes to its start value as soon as its timeline is built, in step with the bars that
+// .from() has already drawn at their start, so a chart waiting to play never pairs empty bars with final numbers.
 let pending = [];
-const start = tl => { const resets = pending; pending = []; tl.eventCallback('onStart', () => resets.forEach(f => f())); };
+const start = () => pending.splice(0).forEach(f => f());
 
 function tick(el, from, to, vars) {
   const text = el.textContent;
@@ -30,12 +31,17 @@ function tick(el, from, to, vars) {
 }
 
 // fn runs once el can be seen: at once, or when the line-carries-colour band around it (#research) has
-// finished uncovering it (.is-open). Started on scroll alone, the chart played out under the cover.
+// faded in el's block (the moment clears its inline opacity) or opened. Started on scroll alone, the chart
+// played out under the cover; waiting for .is-open alone left the empty bars on screen until the section's
+// top neared the top of the screen.
 function whenUncovered(el, fn) {
   const band = el.closest('.mo-lc.is-live');
-  if (!band || band.classList.contains('is-open')) return fn();
-  const mo = new MutationObserver(() => { if (band.classList.contains('is-open')) { mo.disconnect(); fn(); } });
+  const block = el.closest('.frame');
+  const shown = () => band.classList.contains('is-open') || (block && !block.style.opacity);
+  if (!band || shown()) return fn();
+  const mo = new MutationObserver(() => { if (shown()) { mo.disconnect(); fn(); } });
   mo.observe(band, { attributes: true, attributeFilter: ['class'] });
+  if (block) mo.observe(block, { attributes: true, attributeFilter: ['style'] });
 }
 
 function mrr(chart) {
@@ -55,7 +61,7 @@ function mrr(chart) {
       tl.from(el, { opacity: 0, y: 8, duration: 0.4 }, t);
     }
   }
-  start(tl);
+  start();
 }
 
 function latency(panel) {
@@ -67,7 +73,7 @@ function latency(panel) {
   tl.from(bar, { scaleX: before / now, transformOrigin: '0 50%', duration: 1.2, ease: 'power2.inOut' }, 0.3)
     .add(tick(num, before, now, { duration: 1.2, ease: 'power2.inOut' }), 0.3)
     .from(panel.querySelectorAll('.lat__list li'), { opacity: 0, y: 6, duration: 0.4, stagger: 0.15, ease: 'power2.out' }, '-=0.3');
-  start(tl);
+  start();
 }
 
 if (gsap && ScrollTrigger && html.dataset.motion !== 'off' && !shot) {

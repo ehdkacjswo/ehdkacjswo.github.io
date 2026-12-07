@@ -128,6 +128,13 @@ html[lang="ko"] { --display-tracking: -0.02em; --display-tracking-xl: -0.025em; 
 .mrr__row.is-on .mrr__bar i { background: var(--accent); }
 .mrr__note { margin: 0; font-size: var(--t-small); color: var(--muted); }
 .mrr__title--2 { margin-top: var(--s-5); }
+/* desktop: two charts must fit the one-screen section (708px of content at 1440x900) */
+@media (min-width: 1280px) { .mrr { gap: var(--s-4); } .research__chart { padding: var(--s-6) var(--s-7); } }
+/* short desktop screens (1366x768, 1280x800): these sections grow past one screen rather than clip their last rows */
+@media (min-width: 1280px) {
+  #research, #experience { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  #research > .wrap, #experience > .wrap { flex: 1 0 auto; height: auto; }
+}
 @media (max-width: 639px) { .research__chart { padding: var(--s-5); } .mrr__row { grid-template-columns: 1fr 3.5rem; } .mrr__row .mrr__bar { grid-column: 1 / -1; grid-row: 2; } }
 
 /* ---------------------------------------------------------------- experience */

@@ -16,11 +16,15 @@ function setNum(el, text, v) {
 
 const ticked = [];   // [element, final text], restored if the media query stops matching mid-tick
 
+// The text keeps its final value until the chart's timeline starts; start(tl) then resets every number.
+let pending = [];
+const start = tl => { const resets = pending; pending = []; tl.eventCallback('onStart', () => resets.forEach(f => f())); };
+
 function tick(el, from, to, vars) {
   const text = el.textContent;
   const o = { v: from };
   ticked.push([el, text]);
-  setNum(el, text, from);   // start at the tween's first value, not the final text
+  pending.push(() => setNum(el, text, from));
   return gsap.to(o, { v: to, ...vars, onUpdate: () => setNum(el, text, o.v), onComplete: () => { el.textContent = text; } });
 }
 
@@ -40,6 +44,7 @@ function mrr(chart) {
       tl.from(el, { opacity: 0, y: 8, duration: 0.4 }, t);
     }
   }
+  start(tl);
 }
 
 function latency(panel) {
@@ -51,6 +56,7 @@ function latency(panel) {
   tl.from(bar, { scaleX: before / now, transformOrigin: '0 50%', duration: 1.2, ease: 'power2.inOut' }, 0.3)
     .add(tick(num, before, now, { duration: 1.2, ease: 'power2.inOut' }), 0.3)
     .from(panel.querySelectorAll('.lat__list li'), { opacity: 0, y: 6, duration: 0.4, stagger: 0.15, ease: 'power2.out' }, '-=0.3');
+  start(tl);
 }
 
 if (gsap && ScrollTrigger && html.dataset.motion !== 'off' && !shot) {
